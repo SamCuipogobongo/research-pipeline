@@ -1,125 +1,125 @@
 # Research Pipeline
 
-A Claude Code skill that turns any topic into a structured knowledge base in ~2 hours.
+一个 Claude Code Skill，让你在 2 小时内把任何领域变成结构化知识库。
 
-Built on the IPO model: **Collect** (manual) -> **Digest** (automated) -> **Express** (automated).
+基于 IPO 模型：**采集**（手动）→ **消化**（自动）→ **表达**（自动）。
 
-## How It Works
+## 工作原理
 
 ```
-You collect articles, videos, transcripts about a topic
+你从各平台采集文章、视频、逐字稿
     |
     v
-Upload them as Markdown to a Google NotebookLM notebook
+转为 Markdown 上传到 Google NotebookLM
     |
     v
-This skill generates 20+ research questions
+本 Skill 自动生成 20+ 研究问题
     |
     v
-Queries NotebookLM for source-grounded answers (no hallucination)
+向 NotebookLM 批量提问，获得有出处的答案（零幻觉）
     |
     v
-Saves all Q&A locally as Markdown files
+所有问答保存为本地 Markdown 文件
     |
     v
-Generates content: outlines, articles, scripts, tweet threads
+生成内容：大纲、长文、口播逐字稿、推文线程
 ```
 
-NotebookLM is powered by Gemini and answers exclusively from your uploaded documents, with citations. Claude Code handles the question generation, batch querying, and content synthesis. You get the best of both: Gemini's grounded retrieval + Claude's reasoning.
+NotebookLM 基于 Gemini，只从你上传的文档中生成答案，带引用标注。Claude Code 负责生成问题、批量提问、内容合成。两者结合：Gemini 的溯源检索 + Claude 的推理能力。
 
-## Install
+## 安装
 
 ```bash
-# Clone into your Claude Code skills directory
+# 克隆到你的 Claude Code skills 目录
 git clone https://github.com/samcuipogobongo/research-pipeline.git .claude/skills/research-pipeline
 ```
 
-First time you run `/research-pipeline`, it will automatically:
-1. Install [notebooklm-skill](https://github.com/PleasePrompto/notebooklm-skill) (NotebookLM browser automation)
-2. Install [video-downloader](https://github.com/downloader-mcp/video-downloader-mcp) MCP server
-3. Install [whisper](https://github.com/openai/whisper) CLI (local speech-to-text)
-4. Install [yt-dlp](https://github.com/yt-dlp/yt-dlp) (video downloader)
-5. Guide you through Google account login for NotebookLM
-6. Show you a quick start guide
+首次运行 `/research-pipeline` 时会自动：
+1. 安装 [notebooklm-skill](https://github.com/PleasePrompto/notebooklm-skill)（NotebookLM 浏览��自动化）
+2. 安装 [video-downloader](https://github.com/downloader-mcp/video-downloader-mcp) MCP 服务
+3. 安装 [whisper](https://github.com/openai/whisper) CLI（本地语音转文字）
+4. 安装 [yt-dlp](https://github.com/yt-dlp/yt-dlp)（视频下载器）
+5. 引导你完成 Google 账号登录
+6. 展示使用指南
 
-## Usage
+## 使用方法
 
-### Digest: Research a topic
-
-```
-/research-pipeline digest "AI Agent frameworks" --notebook-url https://notebooklm.google.com/notebook/xxx
-```
-
-Generates 20+ questions across 4 dimensions (fundamentals, deep analysis, practical methods, trends), queries NotebookLM, saves all Q&A to `research-data/<topic>/qa/`.
-
-### Express: Generate content
+### Digest：研究一个领域
 
 ```
-/research-pipeline express "AI Agent frameworks" --format outline
+/research-pipeline digest "AI Agent 开发框架" --notebook-url https://notebooklm.google.com/notebook/xxx
 ```
 
-Formats: `outline` | `article` | `script` | `threads` | `slides` | `all`
+自动生成 20+ 问题（覆盖基础认知、深度分析、实操方法、趋势机会 4 个维度），向 NotebookLM 提问，保存所有问答到 `research-data/<topic>/qa/`。
 
-### Full pipeline
+### Express：生成内容
 
 ```
-/research-pipeline full "AI Agent frameworks" --notebook-url https://notebooklm.google.com/notebook/xxx
+/research-pipeline express "AI Agent 开发框架" --format outline
 ```
 
-Runs digest + express in sequence.
+支持格式：`outline`（大纲）| `article`（长文）| `script`（口播逐字稿）| `threads`（推文线程）| `slides`（幻灯片大纲）| `all`（全部）
 
-## Before First Use: Collect Your Sources
+### 完整流水线
 
-The collect phase is manual (see [SOP](sop/sop-research-collect.md)). You gather content from multiple platforms and convert to Markdown:
+```
+/research-pipeline full "AI Agent 开发框架" --notebook-url https://notebooklm.google.com/notebook/xxx
+```
 
-| Source | Tool |
-|--------|------|
-| YouTube | YouTube to NotebookLM plugin (Chrome) |
-| Twitter / WeChat / blogs | Obsidian Web Clipper |
-| Feishu docs | Cloud Document Converter (Chrome) |
-| Bilibili / podcasts / Douyin | Get Biji (getbiji.com) |
-| Any video file | `whisper` CLI (auto-installed) |
+依次执行 digest + express。
 
-Then upload all Markdown files to a NotebookLM notebook.
+## 首次使用前：采集素材
 
-## Data Structure
+采集阶段为手动操作（详见 [SOP](sop/sop-research-collect.md)）。从多个平台采集内容并转为 Markdown：
+
+| 来源 | 工具 |
+|------|------|
+| YouTube | YouTube to NotebookLM 插件（Chrome） |
+| 推特 / 公众号 / 网页 | Obsidian 剪藏助手 |
+| 飞书文档 | Cloud Document Converter（Chrome） |
+| B站 / 小宇宙 / 抖音 | Get笔记（getbiji.com） |
+| 任意视频文件 | `whisper` CLI（自动安装） |
+
+采集完成后，将所有 Markdown 文件上传到 NotebookLM notebook。
+
+## 数据结构
 
 ```
 research-data/
   <topic-slug>/
     qa/
-      questions.md       # Generated question list
-      answers/            # One file per Q&A
-      summary.md          # Key findings + index
+      questions.md       # 生成的问题列表
+      answers/            # 每个问题的答案（单独文件）
+      summary.md          # 关键发现 + 索引
     output/
-      outline.md          # Xmind-compatible outline
-      article.md          # Long-form article
-      script.md           # Speaking script
-      threads.md          # Tweet thread
-    meta.json             # Project metadata
+      outline.md          # Xmind 兼容大纲
+      article.md          # 长文
+      script.md           # 口播逐字稿
+      threads.md          # 推文线程
+    meta.json             # 项目元数据
 ```
 
-## File Structure
+## 文件结构
 
 ```
 research-pipeline/
-  SKILL.md          # Skill definition (read by Claude Code)
-  setup.sh          # Auto-installs all dependencies
-  sop/              # Manual operation guides
+  SKILL.md          # Skill 定义（Claude Code 读取）
+  setup.sh          # 一键安装所有依赖
+  sop/              # 手动操作指南
     sop-research-collect.md
   .gitignore
   README.md
 ```
 
-## Limitations
+## 限制
 
-- NotebookLM free tier: ~50 queries/day
-- Document upload to NotebookLM must be done manually
-- Max 300 documents per NotebookLM notebook
+- NotebookLM 免费版：每天约 50 次查询
+- 文档上传到 NotebookLM 需要手动操作
+- 每个 NotebookLM notebook 最多 300 个文档
 
-## Credits
+## 致谢
 
-Inspired by [@longdechen12](https://x.com/longdechen12)'s "3-hour domain mastery" workflow. Core idea: **Use AI for research, use humans for expression.**
+基于 [@longdechen12](https://x.com/longdechen12) 的「3 小时摸透一个领域」工作流方法论。核心理念：**用 AI 做研究，用人做表达。**
 
 ## License
 
