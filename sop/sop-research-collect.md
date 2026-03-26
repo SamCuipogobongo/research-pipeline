@@ -19,7 +19,7 @@
 | YouTube 视频 | YouTube to NotebookLM 插件 | Chrome Web Store 搜索安装 |
 | 推特/公众号/网页 | Obsidian 剪藏助手 | Obsidian 插件市场 |
 | 飞书文档（有权限） | Cloud Document Converter | Chrome Web Store |
-| B站/小宇宙/抖音（链接） | Get笔记 | getbiji.com |
+| B站/小宇宙/抖音（链接） | Get笔记 | biji.com |
 | 抖音（批量） | 自建脚本 或 Claude Code + agent-reach | 见下方说明 |
 | 无链接视频 | 下载狗/GreenVideo + 通义听悟 | 各平台官网 |
 | 本地视频文件 | whisper CLI | `pip install openai-whisper` |

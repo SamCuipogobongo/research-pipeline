@@ -79,7 +79,7 @@ git clone https://github.com/samcuipogobongo/research-pipeline.git .claude/skill
 | YouTube | YouTube to NotebookLM 插件（Chrome） |
 | 推特 / 公众号 / 网页 | Obsidian 剪藏助手 |
 | 飞书文档 | Cloud Document Converter（Chrome） |
-| B站 / 小宇宙 / 抖音 | Get笔记（getbiji.com） |
+| B站 / 小宇宙 / 抖音 | Get笔记（biji.com） |
 | 任意视频文件 | `whisper` CLI（自动安装） |
 
 采集完成后，将所有 Markdown 文件上传到 NotebookLM notebook。
