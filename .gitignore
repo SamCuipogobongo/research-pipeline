@@ -1,0 +1,4 @@
+.setup-done
+.venv/
+__pycache__/
+*.pyc
