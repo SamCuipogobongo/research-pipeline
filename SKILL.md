@@ -50,59 +50,57 @@ After setup completes, print this guide:
 
 ```
 ========================================
-  Research Pipeline — Quick Start Guide
+  Research Pipeline — 快速上手指南
 ========================================
 
-This skill helps you deeply research any topic in ~2 hours using
-NotebookLM as a source-grounded knowledge base.
+用 NotebookLM 做知识库，2 小时深度研究任意领域。
 
-WORKFLOW OVERVIEW:
+工作流概览:
 
   ┌─────────────────────────────────────────────────┐
-  │  0. COLLECT (manual, see SOP)                   │
-  │     Multi-source → Markdown → upload NotebookLM │
+  │  0. 采集（手动，见 SOP）                          │
+  │     多源内容 → Markdown → 上传 NotebookLM        │
   └──────────────────────┬──────────────────────────┘
                          ▼
   ┌─────────────────────────────────────────────────┐
-  │  1. DIGEST (automated)                          │
-  │     AI generates questions → NotebookLM answers │
-  │     → Q&A saved to local files                  │
+  │  1. 消化（自动）                                  │
+  │     AI 生成问题 → NotebookLM 作答 → 问答存本地     │
   └──────────────────────┬──────────────────────────┘
                          ▼
   ┌─────────────────────────────────────────────────┐
-  │  2. EXPRESS (automated)                         │
-  │     Q&A → outline / article / script / threads  │
+  │  2. 表达（自动）                                  │
+  │     问答 → 大纲 / 长文 / 口播稿 / 推文线程         │
   └─────────────────────────────────────────────────┘
 
-COMMANDS:
+命令:
 
-  /research-pipeline digest "<topic>" --notebook-url <URL>
-    → Generates 20+ questions, queries NotebookLM, saves Q&A locally
+  /research-pipeline digest "<主题>" --notebook-url <URL>
+    → 生成 20+ 研究问题，批量查询 NotebookLM，问答存本地
 
-  /research-pipeline express "<topic>" --format outline
-    → Generates content from saved Q&A (formats: outline/article/script/threads/slides/all)
+  /research-pipeline express "<主题>" --format outline
+    → 基于问答生成内容（格式: outline/article/script/threads/slides/all）
 
-  /research-pipeline full "<topic>" --notebook-url <URL>
-    → Runs digest + express in sequence
+  /research-pipeline full "<主题>" --notebook-url <URL>
+    → 消化 + 表达 两阶段串联执行
 
-BEFORE FIRST USE:
+首次使用前:
 
-  1. Collect content about your topic (articles, videos, etc.)
-     → See SOP: .trellis/spec/sop/sop-research-collect.md
-  2. Upload collected Markdown files to a NotebookLM notebook
-  3. Copy the notebook URL and pass it to the digest command
+  1. 围绕主题采集内容（文章、视频等）
+     → 见 SOP: .trellis/spec/sop/sop-research-collect.md
+  2. 将采集的 Markdown 文件上传到 NotebookLM notebook
+  3. 复制 notebook URL，传给 digest 命令
 
-TOOLS INSTALLED:
-  ✓ notebooklm-skill  — Query NotebookLM from Claude Code
-  ✓ video-downloader   — Download videos (YouTube, Bilibili, Douyin, etc.)
-  ✓ whisper            — Transcribe video/audio to text locally
-  ✓ yt-dlp             — Video download backend
+已安装工具:
+  ✓ notebooklm-skill  — 从 Claude Code 查询 NotebookLM
+  ✓ video-downloader   — 下载视频（YouTube、B站、抖音等）
+  ✓ whisper            — 本地语音转文字
+  ✓ yt-dlp             — 视频下载后端
 
-TIPS:
-  • NotebookLM free tier: ~50 queries/day
-  • For 20+ questions, may need to split across sessions
-  • Upload up to 300 docs per NotebookLM notebook
-  • "用 AI 做研究，用人做表达" — generated content is a starting point!
+提示:
+  • NotebookLM 免费版: 每天约 50 次查询
+  • 超过 20 个问题建议分多次会话完成
+  • 每个 NotebookLM notebook 最多上传 300 个文档
+  • 用 AI 做研究，用人做表达 — 生成内容只是起点！
 
 ========================================
 ```
