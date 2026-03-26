@@ -1,8 +1,10 @@
 # Research Pipeline
 
-一个 Claude Code Skill，让你在 2 小时内把任何领域变成结构化知识库。
+基于 [@longdechen12](https://x.com/longdechen12) 的「[3 小时摸透一个领域](https://x.com/longdechen12/status/2036816359343222971)」工作流方法论，用 Claude Code Skill 实现自动化。让你在 2 小时内把任何领域变成结构化知识库。
 
-基于 IPO 模型：**采集**（手动）→ **消化**（自动）→ **表达**（自动）。
+核心理念：**用 AI 做研究，用人做表达。**
+
+IPO 模型：**采集**（手动）→ **消化**（自动）→ **表达**（自动）。
 
 ## 工作原理
 
@@ -116,10 +118,6 @@ research-pipeline/
 - NotebookLM 免费版：每天约 50 次查询
 - 文档上传到 NotebookLM 需要手动操作
 - 每个 NotebookLM notebook 最多 300 个文档
-
-## 致谢
-
-基于 [@longdechen12](https://x.com/longdechen12) 的「3 小时摸透一个领域」工作流方法论。核心理念：**用 AI 做研究，用人做表达。**
 
 ## License
 
