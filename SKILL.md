@@ -18,7 +18,7 @@ Trigger when user:
 
 ## First Run — Onboarding (CRITICAL)
 
-**On EVERY invocation, check if `.claude/skills/research-pipeline/.setup-done` exists.**
+**On EVERY invocation, check if `.Codex/skills/research-pipeline/.setup-done` exists.**
 
 - If `.setup-done` does NOT exist → run onboarding BEFORE doing anything else.
 - If `.setup-done` exists → skip onboarding, proceed to requested phase.
@@ -29,7 +29,7 @@ When `.setup-done` is missing, execute this sequence:
 
 **Step 1: Run setup script**
 ```bash
-bash .claude/skills/research-pipeline/setup.sh
+bash .Codex/skills/research-pipeline/setup.sh
 ```
 This auto-installs:
 - `notebooklm-skill` — NotebookLM browser automation (GitHub: PleasePrompto/notebooklm-skill)
@@ -39,7 +39,7 @@ This auto-installs:
 
 **Step 2: If notebooklm-skill auth is missing, guide user through login**
 ```bash
-cd .claude/skills/notebooklm-skill
+cd .Codex/skills/notebooklm-skill
 HEADLESS=false python3 scripts/run.py auth_manager.py setup
 ```
 Tell user: "A browser window will open — please log in to your Google account."
@@ -91,7 +91,7 @@ After setup completes, print this guide:
   3. 复制 notebook URL，传给 digest 命令
 
 已安装工具:
-  ✓ notebooklm-skill  — 从 Claude Code 查询 NotebookLM
+  ✓ notebooklm-skill  — 从 Codex 查询 NotebookLM
   ✓ video-downloader   — 下载视频（YouTube、B站、抖音等）
   ✓ whisper            — 本地语音转文字
   ✓ yt-dlp             — 视频下载后端
